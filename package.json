@@ -1,0 +1,102 @@
+{
+  "name": "@jibe.run/vent",
+  "version": "0.1.0",
+  "description": "Vite + pnpm in a browser tab: OPFS VFS, JSPM dependency resolution, Rolldown/Sucrase bundling, Service Worker serving & HMR, and in-browser test runner.",
+  "license": "MIT",
+  "homepage": "https://jibe.run",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/madvib/vent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/madvib/vent/issues"
+  },
+  "keywords": [
+    "browser-bundler",
+    "opfs",
+    "rolldown",
+    "service-worker",
+    "hmr",
+    "vite",
+    "esm",
+    "webcontainers-alternative"
+  ],
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/lib/mod.d.ts",
+      "default": "./dist/lib/mod.js"
+    },
+    "./contract": {
+      "types": "./dist/lib/contract.d.ts",
+      "default": "./dist/lib/contract.js"
+    },
+    "./probe": {
+      "types": "./dist/lib/probe.d.ts",
+      "default": "./dist/lib/probe.js"
+    },
+    "./opfs": {
+      "types": "./dist/lib/opfs.d.ts",
+      "default": "./dist/lib/opfs.js"
+    },
+    "./sources": {
+      "types": "./dist/lib/sources.d.ts",
+      "default": "./dist/lib/sources.js"
+    },
+    "./resolve": {
+      "types": "./dist/lib/resolve.d.ts",
+      "default": "./dist/lib/resolve.js"
+    },
+    "./page": {
+      "types": "./dist/lib/page.d.ts",
+      "default": "./dist/lib/page.js"
+    },
+    "./page-client": {
+      "types": "./dist/lib/page.d.ts",
+      "default": "./dist/lib/page.js"
+    },
+    "./agent-tests": {
+      "types": "./dist/lib/agent-tests.d.ts",
+      "default": "./dist/lib/agent-tests.js"
+    },
+    "./hmr": {
+      "types": "./dist/lib/hmr.d.ts",
+      "default": "./dist/lib/hmr.js"
+    },
+    "./assets": {
+      "types": "./dist/lib/assets.d.ts",
+      "default": "./dist/lib/assets.js"
+    },
+    "./sw": "./dist/sw.js",
+    "./dist/*": "./dist/*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsdown --config tsdown.config.ts",
+    "test": "bun test tests/",
+    "typecheck": "tsrs --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jspm/generator": "^2.18.0",
+    "@orpc/contract": "~1.16.2",
+    "@orpc/server": "~1.16.2",
+    "@rolldown/browser": "^1.3.0",
+    "@valibot/to-json-schema": "1.8.0",
+    "hono": "4.13.17",
+    "sucrase": "3.35.1",
+    "valibot": "~1.5.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "tsdown": "^0.23.7",
+    "tsrs": "0.22.0-ts7.1.0-beta",
+    "typescript": "^5.9.3"
+  }
+}
